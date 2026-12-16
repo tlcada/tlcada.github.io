@@ -74,11 +74,6 @@
     screen: {
       url: 'https://yle.fi/',
       site: 'Yle',
-      start: [
-        'Kirjoitat selaimeen yle.fi.',
-        'Paina seuraavaksi',
-        '”Etsi IP-osoite”.',
-      ],
       checks: [
         '1. Selaimen välimuisti: ei löydy',
         '2. Windowsin välimuisti: ei löydy',
@@ -139,7 +134,7 @@
     stops: {
       url: {
         label: 'Osoite',
-        lead: 'Kirjoitit yle.fi ja painoit Enter. Selain täydentää osoitteen itse muotoon https://yle.fi/. Laitteet löytävät toisensa IP-osoitteilla, joten selain tarvitsee yle.fi:n IP-osoitteen.',
+        lead: 'Kirjoitit yle.fi. Selain täydentää osoitteen itse muotoon https://yle.fi/. Laitteet löytävät toisensa IP-osoitteilla, joten selain tarvitsee yle.fi:n IP-osoitteen.',
         next: 'Etsi IP-osoite',
       },
       cache: {
@@ -258,11 +253,6 @@
     screen: {
       url: 'https://yle.fi/',
       site: 'Yle',
-      start: [
-        'You type yle.fi into the browser.',
-        'Next, press',
-        '“Find the IP address”.',
-      ],
       checks: [
         '1. Browser cache: not found',
         '2. Windows cache: not found',
@@ -323,7 +313,7 @@
     stops: {
       url: {
         label: 'Address',
-        lead: 'You typed yle.fi and pressed Enter. The browser completes the address to https://yle.fi/ by itself. Devices find each other by IP addresses, so the browser needs the IP address of yle.fi.',
+        lead: 'You typed yle.fi. The browser completes the address to https://yle.fi/ by itself. Devices find each other by IP addresses, so the browser needs the IP address of yle.fi.',
         next: 'Find the IP address',
       },
       cache: {
