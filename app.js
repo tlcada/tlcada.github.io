@@ -110,7 +110,6 @@
     $('lang').setAttribute('aria-label', text.language);
     for (const button of document.querySelectorAll('[data-lang]'))
       button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
-    $('footer').textContent = text.footer;
   }
 
   function render() {

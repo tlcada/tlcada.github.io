@@ -71,8 +71,6 @@
     inside: 'koneen sisällä',
     media: { copper: 'kaapeli', fiber: 'kaapeli + kuitu', aws: 'kuitu' },
     restart: 'Aloita alusta',
-    footer:
-      'Esimerkin palvelinympäristö (Louhi, Route 53, AWS) ja osoitteet ovat keksittyjä. Ne eivät kuvaa Ylen oikeaa ympäristöä. Julkiset IP-osoitteet ovat dokumentaatiolle varatuilta alueilta.',
     screen: {
       url: 'https://yle.fi/',
       site: 'Yle',
@@ -257,8 +255,6 @@
     inside: 'inside the computer',
     media: { copper: 'cable', fiber: 'cable + fibre', aws: 'fibre' },
     restart: 'Start over',
-    footer:
-      'The server setup in this example (Louhi, Route 53, AWS) and all addresses are made up. They do not describe Yle’s real setup. The public IP addresses come from ranges reserved for documentation.',
     screen: {
       url: 'https://yle.fi/',
       site: 'Yle',

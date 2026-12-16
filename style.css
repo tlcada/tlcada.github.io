@@ -303,10 +303,6 @@ h1 {
   --tone: var(--violet);
 }
 
-footer {
-  text-align: center;
-}
-
 /* Small phones: tighter text, smaller buttons and a denser OSI strip. Last, so it overrides. */
 @media (max-width: 360px) {
   .page {
