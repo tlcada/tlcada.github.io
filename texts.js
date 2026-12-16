@@ -69,6 +69,8 @@
     ],
     osiLabel: 'OSI-kerrokset, joilla tieto nyt liikkuu',
     inside: 'koneen sisällä',
+    moreLayers: 'Näytä kaikki kerrokset',
+    fewerLayers: 'Piilota osa kerroksista',
     media: { copper: 'kaapeli', fiber: 'kaapeli + kuitu', aws: 'kuitu' },
     restart: 'Aloita alusta',
     screen: {
@@ -248,6 +250,8 @@
     ],
     osiLabel: 'OSI layers the data is moving on now',
     inside: 'inside the computer',
+    moreLayers: 'Show all layers',
+    fewerLayers: 'Hide some layers',
     media: { copper: 'cable', fiber: 'cable + fibre', aws: 'fibre' },
     restart: 'Start over',
     screen: {

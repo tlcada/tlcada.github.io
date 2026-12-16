@@ -8,11 +8,16 @@
   const FIRST = ORDER[0];
   const LAST = ORDER[ORDER.length - 1];
 
-  const icon = (body) =>
-    `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  const icon = (body, size = 20) =>
+    `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
   const RESTART = icon(
     '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
   );
+  const MORE = icon(
+    '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+    16,
+  );
+  const FEWER = icon('<path d="m18 15-6-6-6 6"/>', 16);
 
   const $ = (id) => document.getElementById(id);
   const make = (tag, className, text) => {
@@ -35,6 +40,8 @@
   let lang = savedLanguage();
   let stop = FIRST;
   let landedAt = null;
+  // Whether the reader has opened the layers that do not fit on one row.
+  let layersOpen = false;
 
   const words = () => HIW.texts[lang];
 
@@ -97,9 +104,58 @@
       items.push(item);
     }
     if (!packet[1]) items.push(make('li', 'osi-inside', text.inside));
+    const more = make('li', 'osi-more');
+    const button = make('button');
+    button.type = 'button';
+    button.setAttribute('aria-controls', 'osi');
+    button.addEventListener('click', () => {
+      layersOpen = !layersOpen;
+      fitLayers();
+    });
+    more.append(button);
+    items.push(more);
     const osi = $('osi');
     osi.setAttribute('aria-label', text.osiLabel);
     osi.replaceChildren(...items);
+    fitLayers();
+  }
+
+  /** True when the visible items of the strip sit on a single row. */
+  function oneRow(osi) {
+    const boxes = [...osi.children]
+      .filter((item) => !item.hidden)
+      .map((item) => item.getBoundingClientRect());
+    const bottom = Math.min(...boxes.map((box) => box.bottom));
+    return boxes.every((box) => box.top < bottom - 1);
+  }
+
+  /**
+   * Keeps the OSI strip on one row: the layers that do not fit, and as many
+   * before them as the "…" button needs room for, wait behind the button.
+   * Opened, the strip shows every layer and wraps as it needs to.
+   */
+  function fitLayers() {
+    const osi = $('osi');
+    const more = osi.querySelector('.osi-more');
+    if (!more) return;
+    const items = [...osi.children].filter(
+      (item) => item !== more && !item.classList.contains('osi-title'),
+    );
+    for (const item of items) item.hidden = false;
+    more.hidden = true;
+    if (oneRow(osi)) return;
+
+    const text = words();
+    const button = more.firstChild;
+    const label = layersOpen ? text.fewerLayers : text.moreLayers;
+    button.innerHTML = layersOpen ? FEWER : MORE;
+    button.setAttribute('aria-expanded', String(layersOpen));
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    more.hidden = false;
+    if (layersOpen) return;
+    for (let i = items.length - 1; i > 0 && !oneRow(osi); i--)
+      items[i].hidden = true;
   }
 
   function renderStatic() {
@@ -161,6 +217,10 @@
       render();
       world.redraw();
     });
+
+  // What fits on one row changes with the width of the image and the font.
+  new ResizeObserver(() => fitLayers()).observe($('osi').parentElement);
+  document.fonts?.ready.then(() => fitLayers());
 
   renderStatic();
   render();

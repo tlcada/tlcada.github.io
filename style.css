@@ -194,7 +194,8 @@ h1 {
 }
 
 .action:focus-visible,
-.lang button:focus-visible {
+.lang button:focus-visible,
+.osi-more button:focus-visible {
   outline: 3px solid var(--sky);
   outline-offset: 2px;
 }
@@ -246,6 +247,39 @@ h1 {
   color: var(--paper);
   font-weight: 700;
   opacity: 1;
+}
+
+/* Layers that do not fit on one row wait behind the "…" button. */
+.osi li[hidden] {
+  display: none;
+}
+
+.osi .osi-more {
+  padding: 0;
+  border: 0;
+  opacity: 1;
+}
+
+.osi-more button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--panel-line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--paper);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* A larger area to tap than the button looks. */
+.osi-more button::after {
+  position: absolute;
+  inset: -10px -6px;
+  content: "";
 }
 
 .osi .osi-inside {

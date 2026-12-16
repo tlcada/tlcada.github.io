@@ -976,6 +976,18 @@
   const PACE = { tls: 130, http: 180 };
 
   /**
+   * How long the camera alone takes from one pose to another: a small turn in
+   * front of the laptop is quick, a long way takes up to a whole flight.
+   */
+  function moveTime(a, b) {
+    const reach =
+      Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1], a.at[2] - b.at[2]) +
+      Math.abs(a.dist - b.dist) +
+      4 * (Math.abs(a.yaw - b.yaw) + Math.abs(a.pitch - b.pitch));
+    return Math.min(FLIGHT, Math.max(800, reach * 250));
+  }
+
+  /**
    * Starts the world in a canvas. `words()` gives the current language's
    * texts, `screen(stop)` what the laptop screen shows at a stop.
    */
@@ -1138,7 +1150,7 @@
         start: performance.now(),
         length: route
           ? Math.min(12000, Math.max(FLIGHT, route.total * (PACE[next] || 110)))
-          : FLIGHT,
+          : moveTime(pose, cameras[next]),
         route,
         arrived: done,
       };
