@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Miten internet toimii: DNS, ARP, NAT, reititys, TCP, TLS, HTTP ja OSI-kerrokset 3D-animaationa. How the internet works as a 3D animation."
+    />
+    <meta name="theme-color" content="#0f1433" />
+    <title>Miten internet toimii?</title>
+    <link rel="preload" href="fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="head">
+        <div>
+          <h1 id="title">Miten internet toimii?</h1>
+        </div>
+        <fieldset class="lang" id="lang">
+          <button type="button" data-lang="fi">FI</button>
+          <button type="button" data-lang="en">EN</button>
+        </fieldset>
+      </header>
+
+      <section class="stage">
+        <canvas id="world" role="img"></canvas>
+        <!-- OSI layers of the packet at this stop, also during a flight. -->
+        <ol class="osi" id="osi"></ol>
+        <!-- The card steps aside during a flight and tells at the stop what is in the image. -->
+        <div class="card" id="card" data-away>
+          <div role="status">
+            <p class="card-title" id="card-title"></p>
+            <p class="card-lead" id="card-lead"></p>
+            <p class="card-packet" id="card-packet"></p>
+          </div>
+          <button type="button" class="action" id="card-action"></button>
+        </div>
+      </section>
+
+
+      <footer class="muted" id="footer"></footer>
+    </main>
+
+    <script src="scene3d.js"></script>
+    <script src="world.js"></script>
+    <script src="texts.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

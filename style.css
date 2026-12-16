@@ -1,0 +1,358 @@
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/outfit-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  --bg: #0f1433;
+  --panel: #1b2150;
+  --panel-line: #2c3470;
+  --night-solid: #0a1029e6;
+  --paper: #fbf6ee;
+  --paper-line: #e0d3c0;
+  --ink: #1f2340;
+  --ink-3: #626681;
+  --muted: #b9bedc;
+  --accent: #ffb25e;
+  --accent-ink: #2b1606;
+  --accent-shadow: #c0672a;
+  --mint: #9fdcc7;
+  --violet: #c4b2f5;
+  --sky: #9fd3e6;
+  --rose: #f2b6c6;
+  --r: 16px;
+  --r-sm: 12px;
+  --dur: 220ms;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", monospace;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--paper);
+  font-family:
+    "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 780px);
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+}
+
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.head {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(24px, 6vw, 34px);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.muted {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Language choice */
+.lang {
+  display: flex;
+  margin: 0;
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--panel-line);
+  border-radius: 999px;
+  background: var(--panel);
+}
+
+.lang button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lang button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* The 3D image and the card on top of it */
+.stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: #1b2150;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: clamp(470px, 76svh, 700px);
+  touch-action: pan-y;
+}
+
+.card {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  display: grid;
+  gap: 10px;
+  max-width: 470px;
+  padding: 12px;
+  border-radius: var(--r-sm);
+  background: var(--night-solid);
+  transition:
+    opacity var(--dur),
+    transform var(--dur);
+}
+
+.card[data-away] {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
+.card p {
+  margin: 0;
+}
+
+.card p.card-title {
+  margin-bottom: 4px;
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.card-lead {
+  font-size: 15px;
+}
+
+/* The packet itself: addresses and ports or the question it carries */
+.card .card-packet {
+  margin-top: 8px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #141a44;
+  color: var(--sky);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.card .card-packet[hidden] {
+  display: none;
+}
+
+.action {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.action:focus-visible,
+.lang button:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+
+/*
+ * OSI layers along the top of the image: a layer in use shows its name and
+ * protocol, an unused one only its number.
+ */
+.osi {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin: 0;
+  padding: 8px 8px 16px;
+  background: linear-gradient(#0a1029e6 60%, #0a102900);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.1;
+  list-style: none;
+  pointer-events: none;
+}
+
+.osi li {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid #ffffff1f;
+  border-radius: 999px;
+  opacity: 0.55;
+}
+
+.osi li[data-on] {
+  padding-right: 9px;
+  border-color: var(--tone);
+  background: #0a1029cc;
+  opacity: 1;
+}
+
+.osi .osi-title,
+.osi .osi-inside {
+  padding: 0 4px;
+  border: 0;
+  color: var(--paper);
+  font-weight: 700;
+  opacity: 1;
+}
+
+.osi .osi-inside {
+  font-weight: 400;
+}
+
+.osi-number {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.osi li[data-on] .osi-number {
+  background: var(--tone);
+  color: var(--bg);
+}
+
+.osi-text {
+  display: grid;
+}
+
+.osi-name {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.osi-proto {
+  color: var(--tone);
+  font-weight: 700;
+}
+
+.osi [data-layer="7"] {
+  --tone: var(--accent);
+}
+
+.osi [data-layer="6"],
+.osi [data-layer="5"] {
+  --tone: var(--rose);
+}
+
+.osi [data-layer="4"] {
+  --tone: var(--mint);
+}
+
+.osi [data-layer="3"] {
+  --tone: var(--sky);
+}
+
+.osi [data-layer="2"],
+.osi [data-layer="1"] {
+  --tone: var(--violet);
+}
+
+footer {
+  text-align: center;
+}
+
+/* Small phones: tighter text, smaller buttons and a denser OSI strip. Last, so it overrides. */
+@media (max-width: 360px) {
+  .page {
+    gap: 12px;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .card-lead {
+    font-size: 14px;
+  }
+
+  .card .card-packet {
+    font-size: 11.5px;
+  }
+
+  .osi {
+    gap: 3px;
+    padding: 6px 6px 12px;
+    font-size: 11px;
+  }
+
+  .osi li {
+    gap: 4px;
+  }
+
+  .osi li[data-on] {
+    padding-right: 7px;
+  }
+
+  .osi .osi-title {
+    padding: 0 2px;
+  }
+
+  .osi-number {
+    width: 16px;
+    height: 16px;
+  }
+
+  .osi-name {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
