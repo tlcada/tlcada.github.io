@@ -860,11 +860,14 @@
       );
       return;
     }
+    // Small lines are an aside, such as that yle.fi is only an example.
+    const size = shown.small ? 0.12 : 0.15;
+    const gap = shown.small ? 0.26 : 0.32;
     shown.lines.forEach((line, index) => {
       view.text(
-        [left + 0.26, roof - 0.62 - index * 0.32, front],
+        [left + 0.26, roof - 0.62 - index * gap, front],
         [line],
-        0.15,
+        size,
         paper,
         0.9 *
           (shown.stagger

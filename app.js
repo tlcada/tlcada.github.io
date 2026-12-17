@@ -49,7 +49,8 @@
   function screen(id) {
     const { screen: text } = words();
     const loading = (line) => ({ lines: [line], bar: true });
-    if (id === 'url') return { lines: [], typed: 'yle.fi' };
+    if (id === 'url')
+      return { lines: text.example, small: true, typed: 'yle.fi' };
     if (id === 'cache') return { lines: text.checks, stagger: true };
     if (id === 'cached') return { lines: [text.found] };
     if (id === 'render') return { page: true };

@@ -76,6 +76,12 @@
     screen: {
       url: 'https://yle.fi/',
       site: 'Yle',
+      example: [
+        'yle.fi on tässä vain esimerkki.',
+        'Vaiheet ovat todellisia, mutta',
+        'yle.fi:n osoitteet ja palvelimet',
+        'on keksitty.',
+      ],
       checks: [
         '1. Selaimen välimuisti: ei löydy',
         '2. Windowsin välimuisti: ei löydy',
@@ -257,6 +263,12 @@
     screen: {
       url: 'https://yle.fi/',
       site: 'Yle',
+      example: [
+        'yle.fi is only an example here.',
+        'The steps are real, but the',
+        'addresses and servers of yle.fi',
+        'are made up.',
+      ],
       checks: [
         '1. Browser cache: not found',
         '2. Windows cache: not found',
